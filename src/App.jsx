@@ -1,9 +1,12 @@
-import React from "react";
+import React , { useState } from "react";
 import ProductCard from "./components/ProductCard";
 import Cart from "./components/Cart";
 import { Container, Row, Col } from "react-bootstrap";
 
 const App = () => {
+
+  const [cartItems , setCartItems] = useState([]) // create state to store and update products inside the cart
+
 
   const products = [
     {
@@ -26,27 +29,36 @@ const App = () => {
     },
   ];
 
+
+  // function used to put the clicked product inside the cart
+
+  const handleAddProduct = (product) => {
+    setCartItems([...cartItems ,product]) // i wanna keep old elements and add new product to that array
+  }
+
+  
   return (
     <Container className="mt-4">
       <Row>
         <Col md={8}>
           <Row md={2} xs={1} className="g-4">
-            <Col>
               {
-                products.map(item => (
-                  <ProductCard 
-                    name={item.title}
-                    price={item.price}
-                    description={item.description}
-                    image={item.image}
-                  />
+                products.map((item , index) => (
+                  <Col key={index}>
+                    <ProductCard 
+                      name={item.title}
+                      price={item.price}
+                      description={item.description}
+                      image={item.image}
+                      onAdd={() => handleAddProduct(item)}
+                    />
+                  </Col>
                 ))
               }
-            </Col>
           </Row>
         </Col>
         <Col md={4}>
-          <Cart />
+          <Cart items={cartItems} />
         </Col>
       </Row>
     </Container>
